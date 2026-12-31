@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Smoking Area — Дарья Нраус</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<script>
+  function showScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(function(el) {
+      el.classList.remove('active');
+    });
+    var target = document.getElementById(screenId);
+    if (target) {
+      target.classList.add('active');
+      window.scrollTo(0, 0);
+    }
+  }
+</script>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    background-color: #0c0f14;
+    font-family: 'Lora', Georgia, serif;
+    color: #e6e1d6;
+  }
+
+  .screen {
+    display: none;
+    width: 100%;
+    min-height: 100dvh;
+  }
+
+  .screen.active {
+    display: flex;
+  }
+
+  /* 1. ГЛАВНЫЙ ЭКРАН */
+  .mobile-hero {
+    position: relative;
+    height: 100dvh;
+    overflow: hidden;
+    background: linear-gradient(
+      to bottom,
+      rgba(10, 12, 16, 0.72) 0%,
+      rgba(10, 12, 16, 0.12) 25%,
+      rgba(10, 12, 16, 0.08) 65%,
+      rgba(10, 12, 16, 0.65) 100%
+    ), url('https://i.postimg.cc/HkY1BzM4/IMG-4043.jpg') center 22% / cover no-repeat;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    padding: 18px 16px 19vh;
+  }
+
+  .title-block {
+    width: 100%;
+  }
+
+  .subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #f3e5ab;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+    margin-bottom: 2px;
+  }
+
+  .main-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.55rem, 7vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #ffffff;
+    text-shadow: 0 3px 15px rgba(0, 0, 0, 0.95), 0 0 20px rgba(0, 0, 0, 0.85);
+    line-height: 1.1;
+  }
+
+  .buttons-row {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    max-width: 340px;
+    justify-content: center;
+  }
+
+  .enter-btn {
+    flex: 1;
+    padding: 11px 14px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #f3e5ab;
+    background: rgba(12, 15, 20, 0.82);
+    border: 1px solid rgba(212, 175, 55, 0.7);
+    border-radius: 5px;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+  }
+
+  .enter-btn:active {
+    background: #d4af37;
+    color: #0c0f14;
+  }
+
+  /* 2. ЭКРАН СПИСКА ГЛАВ */
+  .chapters-screen {
+    flex-direction: column;
+    background-color: #11141a;
+    padding: 20px 16px 50px;
+  }
+
+  .top-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 680px;
+    width: 100%;
+    margin: 0 auto 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+  }
+
+  .back-btn {
+    background: none;
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    color: #f3e5ab;
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-family: 'Lora', serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+
+  .nav-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    color: #d4af37;
+    letter-spacing: 2px;
+  }
+
+  .chapters-list {
+    max-width: 680px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .chapter-item {
+    background: #181d26;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 15px 18px;
+    cursor: pointer;
+  }
+
+  .chapter-item:active {
+    border-color: #d4af37;
+    background: #1f2530;
+  }
+
+  .chapter-name {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 4px;
+  }
+
+  .chapter-date {
+    font-size: 0.82rem;
+    color: #8f98a8;
+  }
+
+  /* 3. БЕЖЕВАЯ СТРАНИЦА ЧТЕНИЯ (ГЛАВА 0) */
+  .reader-screen {
+    flex-direction: column;
+    background-color: #f4ebd9;
+    color: #2b231d;
+    padding: 20px 18px 60px;
+  }
+
+  .reader-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 720px;
+    width: 100%;
+    margin: 0 auto 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(43, 35, 29, 0.2);
+  }
+
+  .reader-back {
+    background: rgba(43, 35, 29, 0.08);
+    border: 1px solid rgba(43, 35, 29, 0.3);
+    color: #2b231d;
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-family: 'Lora', serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .reader-container {
+    max-width: 720px;
+    width: 100%;
+    margin: 0 auto;
+    line-height: 1.65;
+    font-size: 1.02rem;
+  }
+
+  .reader-header {
+    margin-bottom: 20px;
+  }
+
+  .reader-header h1 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #1c1612;
+    margin-bottom: 4px;
+  }
+
+  .reader-header .date {
+    font-size: 0.85rem;
+    color: #6e5d4f;
+  }
+
+  .notes-box {
+    background: rgba(43, 35, 29, 0.06);
+    border-left: 3px solid #8c6d46;
+    padding: 14px 16px;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .notes-box p {
+    margin-bottom: 8px;
+  }
+
+  .notes-box p:last-child {
+    margin-bottom: 0;
+  }
+
+  .world-info {
+    margin-bottom: 26px;
+  }
+
+  .world-info p {
+    margin-bottom: 12px;
+  }
+
+  .section-divider {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #5c4024;
+    border-bottom: 2px solid rgba(92, 64, 36, 0.25);
+    padding-bottom: 6px;
+    margin: 30px 0 18px;
+  }
+
+  .char-entry {
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed rgba(43, 35, 29, 0.15);
+  }
+
+  .char-entry strong {
+    color: #1a120b;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+  <!-- ЭКРАН 1: ГЛАВНАЯ -->
+  <section id="screen-home" class="screen mobile-hero active">
+    <div class="title-block">
+      <div class="subtitle">Дарья Нраус</div>
+      <h1 class="main-title">SMOKING AREA</h1>
+    </div>
+
+    <div class="buttons-row">
+      <button class="enter-btn" onclick="showScreen('screen-chapters')">Главы</button>
+      <button class="enter-btn" onclick="alert('Раздел «Персонажи» скоро будет заполнен!')">Персонажи</button>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 2: СПИСОК ГЛАВ -->
+  <section id="screen-chapters" class="screen chapters-screen">
+    <div class="top-nav">
+      <button class="back-btn" onclick="showScreen('screen-home')">← На главную</button>
+      <div class="nav-title">ОГЛАВЛЕНИЕ</div>
+    </div>
+
+    <div class="chapters-list">
+      <div class="chapter-item" onclick="showScreen('screen-chapter-0')">
+        <div class="chapter-name">0. (Памятка по персонажам и немного актов)</div>
+        <div class="chapter-date">13 декабря 2025 г., 03:04</div>
+      </div>
+
+      <div class="chapter-item" onclick="alert('Текст главы «1. маленький» ещё не добавлен')">
+        <div class="chapter-name">1. маленький</div>
+        <div class="chapter-date">11 июля 2025 г., 15:27</div>
+      </div>
+
+      <div class="chapter-item" onclick="alert('Текст главы «2. мальборо» ещё не добавлен')">
+        <div class="chapter-name">2. мальборо</div>
+        <div class="chapter-date">23 августа 2025 г., 22:26</div>
+      </div>
+
+      <div class="chapter-item" onclick="alert('Текст главы «3. мой район» ещё не добавлен')">
+        <div class="chapter-name">3. мой район</div>
+        <div class="chapter-date">19 сентября 2025 г., 01:53</div>
+      </div>
+
+      <div class="chapter-item" onclick="alert('Текст главы «4. ползать» ещё не добавлен')">
+        <div class="chapter-name">4. ползать</div>
+        <div class="chapter-date">10 октября 2025 г., 02:57</div>
+      </div>
+
+      <div class="chapter-item" onclick="alert('Текст главы «5. ламбада» ещё не добавлен')">
+        <div class="chapter-name">5. ламбада</div>
+        <div class="chapter-date">26 ноября 2025 г., 04:11</div>
+      </div>
+
+      <div class="chapter-item" onclick="alert('Текст главы «6. устрой дестрой» ещё не добавлен')">
+        <div class="chapter-name">6. устрой дестрой</div>
+        <div class="chapter-date">23 декабря 2025 г., 02:29</div>
+      </div>
+
+      <div class="chapter-item" onclick="alert('Текст главы «7. семь минут в раю» ещё не добавлен')">
+        <div class="chapter-name">7. семь минут в раю</div>
+        <div class="chapter-date">19 января 2026 г., 03:26</div>
+      </div>
+
+      <div class="chapter-item" onclick="alert('Текст главы «8. бошки дымятся» ещё не добавлен')">
+        <div class="chapter-name">8. бошки дымятся</div>
+        <div class="chapter-date">14 февраля 2026 г., 00:21</div>
+      </div>
+
+      <div class="chapter-item" onclick="alert('Текст главы «9. ай яй яй» ещё не добавлен')">
+        <div class="chapter-name">9. ай яй яй</div>
+        <div class="chapter-date">22 февраля 2026 г., 00:05</div>
+      </div>
+
+      <div class="chapter-item" onclick="alert('Текст главы «10. на грустной ноте» ещё не добавлен')">
+        <div class="chapter-name">10. на грустной ноте</div>
+        <div class="chapter-date">19 марта 2026 г., 04:07</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 3: ЧТЕНИЕ ГЛАВЫ 0 (БЕЖЕВЫЙ ФОН) -->
+  <section id="screen-chapter-0" class="screen reader-screen">
+    <div class="reader-nav">
+      <button class="reader-back" onclick="showScreen('screen-chapters')">← К списку глав</button>
+      <span style="font-size: 0.85rem; color: #6e5d4f;">Smoking Area</span>
+    </div>
+
+    <article class="reader-container">
+      <div class="reader-header">
+        <h1>0. (Памятка по персонажам и немного актов)</h1>
+        <div class="date">13 декабря 2025 г., 03:04</div>
+      </div>
+
+      <div class="notes-box">
+        <p><strong>Примечания:</strong></p>
+        <p>Это забавная памятка для тех, кто забывает между выходами глав кто есть кто</p>
+        <p>Её для лучшего эффекта можно пропустить или просто необязательно читать первой, как хотите</p>
+        <p>Всем чмок</p>
+      </div>
+
+      <div class="world-info">
+        <p>События истории происходят в выдуманном городе Марлов, Марловской области. (приблизительно близь Воронежской области)</p>
+        <p>Ямычи, Градоград, Руды, Ленский, Загорово — остальные вымышленные города Марловской области, которые были сгенерированы.</p>
+        <p>Реальные города и их хоккейные команды будут часто мелькать в тексте, но они НЕ имеют никакого отношения к реальности.</p>
+      </div>
+
+      <div class="section-divider">КОГО ТОЧНО НАДО ЗНАТЬ</div>
+      <div id="mainCharsContainer"></div>
+
+      <div class="section-divider">ЗНАТЬ НЕОБЯЗАТЕЛЬНО, НО ПОЛЕЗНО</div>
+      <div id="extraCharsContainer"></div>
+
+      <div style="margin-top: 32px; text-align: center;">
+        <button class="reader-back" onclick="showScreen('screen-chapters')">← Вернуться к главам</button>
+      </div>
+    </article>
+  </section>
+
+<script>
+  function showScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(function(el) {
+      el.classList.remove('active');
+    });
+    document.getElementById(screenId).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  var mainChars = [
+    ["Вадим Виленский (Уэйд Уилсон)", "главный герой, не только истории, но и моего сердца. Конченный имбицил, которому фортит по жизни, сын шлюхи и сюжета. Любит бабушку, компьютерные игры, курить и рисовать паучков. Пиво лучший алкоголь. Недолюбливает Пашу Паркова, сам не зная почему. Просто бесит."],
+    ["Паша Парков (Питер Паркер)", "лучший вратарь в городе. Курит только мальборо, умеет жарить яичницу из говна и палок, а больше нихуя я вам не расскажу, потом узнаете, иначе в чём смысл?)"],
+    ["Алексей/Лёха Хромов (Логан)", "лучший друг Вадима с детства, хотя в садике они были врагами. Сейчас тусуется в колледже в Москве. Уилсон просрал свой парный браслет на заброшке, но Лёха носит до сих пор. Полный ноль в любовных делах, поэтому ссытся от каждого взаимодействия с Дианой Серой, записывая Вадиму орущие голосовые. Тупица, но хорошо списывает. Жрёт всё, даже пиццу с ананасами и холодец. Даже вперемешку. Любит напевать «Тили-тили-бом», чем всегда пугал спящего на уроках Уилсона."],
+    ["Костя(н) Сафонов (Кейбл)", "лучший друг Пети. Кличка Хмурый не обсуждается. Пришёл в седьмом классе в связи с хоккеем и ахуел. Страдает мигренями. Распутин единственный, с кем у него не болит голова. Курит всё подряд. Знает азбуку морзе, учил на скучных уроках. Киберспортсмен по Клеш роялю и Бравл Старсу. Ради Вадима играет в Доту 2. Уссыкается, когда Виленский шутит в войсе про свою мёртвую маму."],
+    ["Юля Ахметова (Юкио)", "самая красивая азиатка в мире, по субъективному мнению Вадима. Папа казах. Любит розовый и клуб романтики. Потратила все свои накопления на алмазы, а потом узнала про существование мода. Обожает редкие дни, когда они вместе с Вадимом могут поиграть в симс. По ночам обсуждают с Антоном документалки про маньяков."],
+    ["Антон Старков (Тони Старк)", "богатенький сынок богатеньких родителей. Те в свою очередь эмоционально отсутствуют, поэтому приходится брать внимание тупыми выходками. В душе хороший мальчик. Любит детские мультики и разбор Фишера от Юли."],
+    ["Андрей Шалимов", "открытый гей. Заменил Хорьку умершего брата. Когда-то тесно общался с Пашей, винит себя до сих пор. Любящие родители, имеется своя квартира и тачка. Должен быть счастлив, но нет. Обожает мятные жевачки, соджу и «Частушки» от Сектора Газа в исполнении Паркова."],
+    ["Кирилл Обарин (Гарри Озборн)", "тот самый токсичный кореш. «Дружил» с Пашей ещё с садика. Постоянно докапывался до его тупого мозга и «некрасивой» внешности. Когда тот начал встречаться с Машей, зависть сожрала окончательно. Ревнует отца к нему(зря). Ужасный сладкоежка. Дома есть личная библиотека, но он не прочитал ни одной книги. Недавно слез с тяжёлых наркотиков... Долгая история."],
+    ["Василиса Кавелина (Ванесса Карлайл)", "яркая мадам с проколами везде где можно. Давно влюблена в Вадима, но репутация и хуевая семья сделали из неё чудовище. Слишком помешана на внимании парней, чтобы иметь какие-то особенности, хотя... У неё получаются очаровательные оригами и брелки из эпоксидной смолы."],
+    ["Петя Распутин (Петя Распутин ёпт/ Колосс)", "колоссальный добряк. Не курит, не пьёт, спортсмен. Ни капли в рот, ни сантиметра в жопу. Шарит за таро и матрицу судьбы, планирует уломать Вадима на разбор. Выбрал Костю, как лучшего друга, потому что тот единственный его внимательно слушал, когда он рассказывал, что такое «визитка»."],
+    ["Лиза Филасова (Сверхзвуковая боеголовка)", "неосознанно косит под пацана, потому что скучает по умершему отцу. Так они похожи. Мама работает тату-мастером. Очень сильно любит собак и набила маленького чихуа-хуа на икре. Смысл жизни — обнимашки с Юлей."],
+    ["Бабуля Элла (Слепая Эл)", "женская фамилия Уилсон. Воспитывала внука сама. Любит пельмени, телеканал «Домашний» и фоткать смешно спящего Вадима, уже собрала коллекцию. Выросла в Канаде, уже ни черта не помнит. Скучает по дедушке Роме и иногда плачет по ночам."],
+    ["Миша Парков (Майлз Моралес)", "младший брат Паши. Вечно забывает в каком он классе, кажется перешёл в седьмой. Питает нездоровый интерес к сантехнике. Узнал, что Паше дали кличку «Паук» и решил, что он будет «Тараканом». Большой фанат шуток Вадима и всё детство просил брата привести его в гости. Паша почему-то смущался."],
+    ["Маша Джавадова (Мэри Джейн)", "да, внизу тоже рыжая. На самом деле не такая уж и шалава, Паша третий. Не знает что такое мизогиния, любит полезную еду, типо хлебцов и авакадо на завтрак, заебывает этим Пашу и периодически палит его с чипсами. Тайно общается с Кириллом.... По некоторым причинам."],
+    ["Стас Родичев (Стив Роджерс)", "капитан хоккейной команды, центральный нападающий. Крутой тип. Помогает Лизе с историей и нравится всем младшеклассницам. Тайно смотрит с Антоном мультики по дискорду. Боится глубины, потому что его друг детства чуть не утонул на его глазах."],
+    ["Арсений Филиппович (Профессор Х)", "классный руководитель с синдромом спасателя. Учитель биологии. Проблемы с ходьбой после падения с лестницы. К сожалению недавно облысел. Ненавидит шум, но пиздюков готов терпеть вечно. Ходят слухи, что у него роман с историком."],
+    ["Эдуард Матвеевич (Магнето)", "историк и замдиректора. Не спрашивает учеников на уроках, а балаболит сам. Немножко нацист. Любит борщ из столовки. Не может взять себя в руки при Арсении Филипповиче и постоянно заикается, поэтому пошли слухи. Хотя честно, Эдик и сам задумывается после того случая в подсобке..."]
+  ];
+
+  var extraChars = [
+    ["Виленский Анатолий Михайлович", "отец Вадима, ушедший за хлебом. Заблудился. Ненавидит свою сестру, любит играть в танки. Имеет красивый низкий голос. Сам не знает почему решил вспомнить о сыне. Ссыкло по жизни."],
+    ["Виленская Ева Романовна", "мама Вадима, но он нихуя о ней не помнит. Любила водку и Анатолия Виленского. Несмотря на алкоголизм была безумно чистоплотна и пахла ягодами. Ладони нежные и тёплые... Но били больно."],
+    ["Денис Хамеров (Хорёк)", "ебучий хипстер с длинной шевелюрой и в круглых очках. Хорьком называл брат, решил выбрать, как погоняло. Устроил из квартиры нарко-притон. Старший брат откинулся пару лет назад от передоза. Жизнь ничему не учит. Пропах горелым.<br><em>P. S. — Как у такой жгучей милфы мог родиться этот вонючий?</em>"],
+    ["Филипп Тоболов (Флэш)", "неинтересное говно с симпатичным лицом. В 7 классе периодически избивал Пашу и огрёб за это от Лёхи(Вадиму знать необязательно). Какое-то время работал «спортиком»."],
+    ["Анастасия Михайловна", "та самая секси-молодая англичанка первой группы. Второй сочувствует. Ходит на работу ради выкрутасов 10а, лысины Арсения Филипповича и подарков на праздники. Как правило на уроках даёт очередную таблицу и читает детективчик."],
+    ["Наташа Романова (Наташа Романофф)", "рыжая недоступная бестия с глазами изумрудами. Была крашихой Вадима когда-то. Отказала в свидании, ибо тот был прыщавым, и не жалеет об этом(разве что чуть чуть). Питает слабость к Бориным разноцветным носкам."],
+    ["Клим Романов (Клинт Бартон)", "двойняшка-братец красавицы Наташи. Забрал себе всю плохую генетику, чтобы сестричка не грустила. Играет на укулеле, но хуй кому расскажет. Очень метко попадает яйцами в выключатели в столовой...."],
+    ["Боря Беликов (Халк, Брюс Беннер)", "тот самый умный кудрявый мальчик-староста с первой парты, который даст списать только за пиццу из столовой, но всегда прикроет при прогулах. А ещё он носит разные носки. Потому что может. Питает слабость к оранжевому и зелёному цвету, хз почему."]
+  ];
+
+  function renderChars(arr, containerId) {
+    var box = document.getElementById(containerId);
+    arr.forEach(function(item) {
+      var p = document.createElement('p');
+      p.className = 'char-entry';
+      p.innerHTML = '<strong>' + item[0] + '</strong> — ' + item[1];
+      box.appendChild(p);
+    });
+  }
+
+  renderChars(mainChars, 'mainCharsContainer');
+  renderChars(extraChars, 'extraCharsContainer');
+</script>
+</body>
+</html>
